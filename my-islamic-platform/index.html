@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التربية الإسلامية - TCS ISLAMIQUE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- شاشة تسجيل الدخول -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <!-- الشعار -->
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-mosque"></i>
+                    <h1>منصة التربية الإسلامية</h1>
+                </div>
+                <p class="tagline">TCS ISLAMIQUE - بيئة تعليمية إسلامية متكاملة</p>
+            </div>
+
+            <!-- نموذج تسجيل الدخول -->
+            <div id="loginForm" class="login-form">
+                <div class="form-header">
+                    <h2>تسجيل الدخول إلى المنصة</h2>
+                </div>
+
+                <form id="userLoginForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="اسم المستخدم" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="كلمة المرور" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        تسجيل الدخول
+                    </button>
+                </form>
+
+                <div id="loginMessage" class="message"></div>
+            </div>
+        </div>
+
+        <!-- الموجة الديكورية -->
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <!-- الموقع الرئيسي -->
+    <div id="mainSite" class="main-site hidden">
+        <!-- الرأس -->
+        <header class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="site-logo">
+                        <i class="fas fa-mosque"></i>
+                        <div>
+                            <h2>منصة التربية الإسلامية</h2>
+                            <span id="userRoleDisplay">TCS ISLAMIQUE</span>
+                        </div>
+                    </div>
+
+                    <nav class="main-nav">
+                        <a href="#home" class="nav-link active"><i class="fas fa-home"></i> الرئيسية</a>
+                        <a href="#projects" class="nav-link"><i class="fas fa-project-diagram"></i> المشاريع</a>
+                        <a href="#quran" class="nav-link"><i class="fas fa-quran"></i> القرآن الكريم</a>
+                        <a href="#values" class="nav-link"><i class="fas fa-star"></i> المداخل</a>
+                        <a href="#magazine" class="nav-link"><i class="fas fa-newspaper"></i> المجلة المدرسية</a>
+                        <a href="#upload" class="nav-link" id="uploadLink"><i class="fas fa-upload"></i> رفع مشروع</a>
+                        <a href="#myprojects" class="nav-link" id="myProjectsLink"><i class="fas fa-folder"></i> مشاريعي</a>
+                        <a href="#admin" class="nav-link hidden" id="adminLink"><i class="fas fa-cogs"></i> الإدارة</a>
+                        <a href="#grading" class="nav-link hidden" id="gradingLink"><i class="fas fa-star"></i> التقييم</a>
+                    </nav>
+
+                    <div class="user-menu">
+                        <div class="user-info">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">مستخدم</span>
+                        </div>
+                        <button id="logoutBtn" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- قسم الترحيب -->
+            <section id="home" class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h1 id="welcomeTitle">مرحباً بك في منصة التربية الإسلامية</h1>
+                            <p class="hero-description">
+                                منصة تعليمية متكاملة لمادة التربية الإسلامية، تتيح للطلاب رفع مشاريعهم 
+                                ومشاركتها في بيئة آمنة ومحفزة للإبداع. شارك في بناء المعرفة ونشر القيم الإسلامية.
+                            </p>
+                            <div class="hero-stats">
+                                <div class="stat">
+                                    <i class="fas fa-project-diagram"></i>
+                                    <div>
+                                        <h3 id="projectsCount">0</h3>
+                                        <span>مشروع مرفوع</span>
+                                    </div>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-newspaper"></i>
+                                    <div>
+                                        <h3 id="magazineCount">0</h3>
+                                        <span>مقال في المجلة</span>
+                                    </div>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-users"></i>
+                                    <div>
+                                        <h3>11</h3>
+                                        <span>تلميذ نشط</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم رفع المشاريع -->
+            <section id="upload" class="upload-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-cloud-upload-alt"></i> رفع مشروع جديد</h2>
+                        <p>شارك مشاريعك التعليمية مع زملائك وأستاذك</p>
+                    </div>
+                    
+                    <form id="uploadForm" class="upload-form">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="projectName"><i class="fas fa-pen"></i> اسم المشروع</label>
+                                <input type="text" id="projectName" placeholder="أدخل اسم المشروع" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="studentName"><i class="fas fa-user"></i> اسم التلميذ/المجموعة</label>
+                                <input type="text" id="studentName" placeholder="اكتب اسمك أو اسم مجموعتك" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="groupMembers"><i class="fas fa-users"></i> أعضاء المجموعة (إن وجد)</label>
+                            <textarea id="groupMembers" rows="2" placeholder="اكتب أسماء أعضاء المجموعة مفصولة بفاصلة..."></textarea>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="projectDescription"><i class="fas fa-align-left"></i> وصف المشروع</label>
+                            <textarea id="projectDescription" rows="4" placeholder="اكتب وصفاً مختصراً للمشروع..."></textarea>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="fileType"><i class="fas fa-file"></i> نوع الملف</label>
+                            <select id="fileType" required>
+                                <option value="">اختر نوع الملف</option>
+                                <option value="pdf">PDF</option>
+                                <option value="ppt">عرض تقديمي (PPT)</option>
+                                <option value="audio">ملف صوتي</option>
+                                <option value="image">صورة</option>
+                                <option value="video">فيديو</option>
+                            </select>
+                        </div>
+                        
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h4>اسحب وأفلت الملف هنا</h4>
+                            <p>أو <span>اختر من الجهاز</span></p>
+                            <input type="file" id="fileUpload" hidden>
+                            <div class="file-info" id="fileInfo"></div>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-upload"></i>
+                            رفع المشروع
+                        </button>
+                    </form>
+                    
+                    <div id="uploadMessage" class="message"></div>
+                </div>
+            </section>
+
+            <!-- قسم مشاريعي -->
+            <section id="myprojects" class="my-projects-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-folder"></i> مشاريعي الشخصية</h2>
+                        <p>إدارة المشاريع التي رفعتها أنت</p>
+                    </div>
+                    
+                    <div class="my-projects-filter">
+                        <button class="filter-btn active" data-filter="all">الكل</button>
+                        <button class="filter-btn" data-filter="projects">المشاريع العامة</button>
+                        <button class="filter-btn" data-filter="quran">القرآن الكريم</button>
+                        <button class="filter-btn" data-filter="values">المداخل الإسلامية</button>
+                        <button class="filter-btn" data-filter="magazine">مقالات المجلة</button>
+                    </div>
+                    
+                    <div id="myProjectsList" class="my-projects-grid">
+                        <!-- المشاريع الشخصية تضاف هنا -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم المشاريع -->
+            <section id="projects" class="projects-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-project-diagram"></i> المشاريع المرفوعة</h2>
+                        <p>استعرض أحدث المشاريع المقدمة من التلاميذ</p>
+                    </div>
+                    
+                    <div class="projects-filter">
+                        <button class="filter-btn active" data-filter="all">الكل</button>
+                        <button class="filter-btn" data-filter="pdf">PDF</button>
+                        <button class="filter-btn" data-filter="ppt">عروض تقديمية</button>
+                        <button class="filter-btn" data-filter="image">صور</button>
+                        <button class="filter-btn" data-filter="audio">ملفات صوتية</button>
+                    </div>
+                    
+                    <div id="projectsList" class="projects-grid">
+                        <!-- المشاريع تضاف هنا -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم القرآن الكريم -->
+            <section id="quran" class="quran-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-quran"></i> القرآن الكريم</h2>
+                        <p>رفع مشاريع متعلقة بالقرآن الكريم</p>
+                    </div>
+                    
+                    <!-- نموذج رفع مشاريع القرآن -->
+                    <div class="upload-quran-section">
+                        <h3><i class="fas fa-upload"></i> رفع مشروع عن القرآن الكريم</h3>
+                        <form id="quranUploadForm" class="upload-form">
+                            <div class="form-grid">
+                                <div class="input-group">
+                                    <label for="quranProjectName"><i class="fas fa-pen"></i> اسم المشروع</label>
+                                    <input type="text" id="quranProjectName" placeholder="مثال: تفسير سورة الكوثر..." required>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label for="quranStudentName"><i class="fas fa-user"></i> اسم التلميذ</label>
+                                    <input type="text" id="quranStudentName" placeholder="اسمك الكامل" required>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="quranDescription"><i class="fas fa-align-left"></i> وصف المشروع</label>
+                                <textarea id="quranDescription" rows="4" placeholder="اكتب وصفاً مفصلاً عن مشروعك القرآني..."></textarea>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="quranFileType"><i class="fas fa-file"></i> نوع الملف</label>
+                                <select id="quranFileType" required>
+                                    <option value="">اختر نوع الملف</option>
+                                    <option value="pdf">PDF</option>
+                                    <option value="audio">تسجيل صوتي</option>
+                                </select>
+                            </div>
+                            
+                            <div class="file-upload-area" id="quranFileUploadArea">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h4>اسحب وأفلت الملف هنا</h4>
+                                <p>أو <span>اختر من الجهاز</span></p>
+                                <input type="file" id="quranFileUpload" accept=".pdf,audio/*" hidden>
+                                <div class="file-info" id="quranFileInfo"></div>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-upload"></i>
+                                رفع المشروع القرآني
+                            </button>
+                        </form>
+                        <div id="quranUploadMessage" class="message"></div>
+                    </div>
+                    
+                    <!-- عرض مشاريع القرآن -->
+                    <div class="quran-projects-section">
+                        <h3><i class="fas fa-project-diagram"></i> مشاريع القرآن المرفوعة</h3>
+                        <div id="quranProjectsList" class="quran-grid">
+                            <!-- مشاريع القرآن تضاف هنا -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم المداخل -->
+            <section id="values" class="values-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-star"></i> المداخل الإسلامية</h2>
+                        <p>رفع مشاريع عن المداخل الإسلامية الأساسية</p>
+                    </div>
+                    
+                    <!-- نموذج رفع مشاريع المداخل -->
+                    <div class="upload-values-section">
+                        <h3><i class="fas fa-upload"></i> رفع مشروع عن المداخل الإسلامية</h3>
+                        <form id="valuesUploadForm" class="upload-form">
+                            <div class="form-grid">
+                                <div class="input-group">
+                                    <label for="valueType"><i class="fas fa-tag"></i> نوع المدخل</label>
+                                    <select id="valueType" required>
+                                        <option value="">اختر المدخل</option>
+                                        <option value="quran">القرآن الكريم</option>
+                                        <option value="follow">الاقتداء</option>
+                                        <option value="response">الاستجابة</option>
+                                        <option value="justice">القسط</option>
+                                        <option value="wisdom">الحكمة</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label for="valueStudentName"><i class="fas fa-user"></i> اسم التلميذ</label>
+                                    <input type="text" id="valueStudentName" placeholder="اسمك الكامل" required>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="valueDescription"><i class="fas fa-align-left"></i> وصف المشروع</label>
+                                <textarea id="valueDescription" rows="4" placeholder="اكتب وصفاً مفصلاً عن المشروع..."></textarea>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="valueFileType"><i class="fas fa-file"></i> نوع الملف</label>
+                                <select id="valueFileType" required>
+                                    <option value="">اختر نوع الملف</option>
+                                    <option value="pdf">PDF</option>
+                                    <option value="audio">تسجيل صوتي</option>
+                                </select>
+                            </div>
+                            
+                            <div class="file-upload-area" id="valueFileUploadArea">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h4>اسحب وأفلت الملف هنا</h4>
+                                <p>أو <span>اختر من الجهاز</span></p>
+                                <input type="file" id="valueFileUpload" accept=".pdf,audio/*" hidden>
+                                <div class="file-info" id="valueFileInfo"></div>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-upload"></i>
+                                رفع مشروع المدخل
+                            </button>
+                        </form>
+                        <div id="valuesUploadMessage" class="message"></div>
+                    </div>
+                    
+                    <!-- عرض مشاريع المداخل -->
+                    <div class="values-projects-section">
+                        <h3><i class="fas fa-project-diagram"></i> مشاريع المداخل المرفوعة</h3>
+                        <div class="values-filter">
+                            <button class="filter-btn active" data-filter="all">الكل</button>
+                            <button class="filter-btn" data-filter="quran">القرآن الكريم</button>
+                            <button class="filter-btn" data-filter="follow">الاقتداء</button>
+                            <button class="filter-btn" data-filter="response">الاستجابة</button>
+                            <button class="filter-btn" data-filter="justice">القسط</button>
+                            <button class="filter-btn" data-filter="wisdom">الحكمة</button>
+                        </div>
+                        <div id="valuesProjectsList" class="values-grid">
+                            <!-- مشاريع المداخل تضاف هنا -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم المجلة المدرسية -->
+            <section id="magazine" class="magazine-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-newspaper"></i> المجلة المدرسية</h2>
+                        <p>شارك في إثراء المجلة المدرسية بمقالاتك وإبداعاتك</p>
+                    </div>
+                    
+                    <!-- نموذج رفع مقالات المجلة -->
+                    <div class="upload-magazine-section">
+                        <h3><i class="fas fa-edit"></i> إضافة مقال للمجلة</h3>
+                        <form id="magazineUploadForm" class="upload-form">
+                            <div class="form-grid">
+                                <div class="input-group">
+                                    <label for="articleTitle"><i class="fas fa-heading"></i> عنوان المقال</label>
+                                    <input type="text" id="articleTitle" placeholder="اكتب عنوان المقال" required>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label for="articleAuthor"><i class="fas fa-user"></i> اسم الكاتب</label>
+                                    <input type="text" id="articleAuthor" placeholder="اسمك الكامل" required>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="articleCategory"><i class="fas fa-tag"></i> تصنيف المقال</label>
+                                <select id="articleCategory" required>
+                                    <option value="">اختر التصنيف</option>
+                                    <option value="islamic">مقال إسلامي</option>
+                                    <option value="educational">مقال تعليمي</option>
+                                    <option value="cultural">مقال ثقافي</option>
+                                    <option value="social">مقال اجتماعي</option>
+                                    <option value="creative">إبداع أدبي</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="articleSummary"><i class="fas fa-align-left"></i> ملخص المقال</label>
+                                <textarea id="articleSummary" rows="3" placeholder="اكتب ملخصاً مختصراً للمقال..."></textarea>
+                            </div>
+                            
+                            <div class="file-upload-area" id="magazineFileUploadArea">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h4>اسحب وأفلت ملف المقال PDF هنا</h4>
+                                <p>أو <span>اختر من الجهاز</span></p>
+                                <input type="file" id="magazineFileUpload" accept=".pdf" hidden>
+                                <div class="file-info" id="magazineFileInfo"></div>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                إرسال المقال للمراجعة
+                            </button>
+                        </form>
+                        <div id="magazineUploadMessage" class="message"></div>
+                    </div>
+                    
+                    <!-- عرض مقالات المجلة -->
+                    <div class="magazine-articles-section">
+                        <h3><i class="fas fa-newspaper"></i> أحدث مقالات المجلة</h3>
+                        <div class="magazine-filter">
+                            <button class="filter-btn active" data-filter="all">الكل</button>
+                            <button class="filter-btn" data-filter="islamic">إسلامي</button>
+                            <button class="filter-btn" data-filter="educational">تعليمي</button>
+                            <button class="filter-btn" data-filter="cultural">ثقافي</button>
+                            <button class="filter-btn" data-filter="social">اجتماعي</button>
+                            <button class="filter-btn" data-filter="creative">إبداعي</button>
+                        </div>
+                        <div id="magazineArticlesList" class="magazine-grid">
+                            <!-- مقالات المجلة تضاف هنا -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- لوحة الإدارة -->
+            <section id="admin" class="admin-section hidden">
+                <div class="container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-cogs"></i> لوحة تحكم المسؤول</h2>
+                        <p>إدارة المشاريع والمستخدمين والمجلة في المنصة</p>
+                    </div>
+                    
+                    <div class="admin-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-project-diagram"></i>
+                            <div>
+                                <h3 id="adminProjectsCount">0</h3>
+                                <span>إجمالي المشاريع</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-newspaper"></i>
+                            <div>
+                                <h3 id="adminMagazineCount">0</h3>
+                                <span>مقالات المجلة</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h3>11</h3>
+                                <span>تلميذ مسجل</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- إدارة المشاريع -->
+                    <div class="admin-content">
+                        <h3><i class="fas fa-list"></i> إدارة المشاريع</h3>
+                        <div id="adminProjectsList" class="admin-projects">
+                            <!-- قائمة المشاريع للإدارة -->
+                        </div>
+                    </div>
+
+                    <!-- إدارة المجلة -->
+                    <div class="admin-content">
+                        <h3><i class="fas fa-newspaper"></i> إدارة المجلة المدرسية</h3>
+                        <div id="adminMagazineList" class="admin-projects">
+                            <!-- قائمة مقالات المجلة للإدارة -->
+                        </div>
+                    </div>
+
+                    <!-- قسم تحميل الأرشيف -->
+                    <div class="admin-content">
+                        <h3><i class="fas fa-file-archive"></i> تحميل الأرشيف الشامل</h3>
+                        <div class="download-section">
+                            <p>يمكنك تحميل جميع مشاريع التلاميذ في ملف ZIP واحد:</p>
+                            <button class="btn btn-primary" onclick="downloadAllProjects()">
+                                <i class="fas fa-download"></i>
+                                تحميل الأرشيف الشامل (.ZIP)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم التقييم -->
+            <section id="grading" class="grading-section hidden">
+                <div class="container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-star"></i> تقييم المشاريع</h2>
+                        <p>تقييم مشاريع التلاميذ وإعطاء النقاط</p>
+                    </div>
+                    
+                    <div class="grading-content">
+                        <div id="gradingProjectsList" class="grading-projects">
+                            <!-- قائمة المشاريع للتقييم -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- الفوتر -->
+        <footer class="main-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <div class="footer-logo">
+                            <i class="fas fa-mosque"></i>
+                            <h3>منصة التربية الإسلامية</h3>
+                        </div>
+                        <p>منصة تربوية إسلامية تهدف إلى تعزيز التعليم الشرعي والإبداع الطلابي</p>
+                        <div class="copyright">
+                            <p><i class="fas fa-copyright"></i> 2024 منصة التربية الإسلامية. جميع الحقوق محفوظة</p>
+                            <p class="rights">هذا الموقع مخصص للأغراض التعليمية فقط</p>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>روابط سريعة</h4>
+                        <a href="#home"><i class="fas fa-home"></i> الرئيسية</a>
+                        <a href="#projects"><i class="fas fa-project-diagram"></i> المشاريع</a>
+                        <a href="#quran"><i class="fas fa-quran"></i> القرآن الكريم</a>
+                        <a href="#values"><i class="fas fa-star"></i> المداخل</a>
+                        <a href="#magazine"><i class="fas fa-newspaper"></i> المجلة المدرسية</a>
+                        <a href="#myprojects"><i class="fas fa-folder"></i> مشاريعي</a>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>معلومات الاتصال</h4>
+                        <p><i class="fas fa-envelope"></i> info@tcs-islamique.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> المغرب</p>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>تم التطوير بدقة وحب لخدمة التعليم الإسلامي</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
